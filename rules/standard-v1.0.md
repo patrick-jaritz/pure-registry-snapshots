@@ -166,6 +166,34 @@ status. **Anything beyond them is disclosed and places the work in
 Human-Assisted (non-generative assistance) or Human-Led (AI-generated content
 in the work).**
 
+> **DRAFT AMENDMENT D-154 (2026-12-05) — "substantially human-made", development
+> phase, not yet adopted.** PURE certifies one category (D-140), displayed as
+> **"Maßgeblich menschlich" / "Substantially human-made"**; the machine value stays
+> `human_authored`. Principle: *AI may help a person; it must not do the actual work.*
+> The list above becomes the **closed list of supporting tasks** and gains one item:
+>
+> - Having **individual sentences the human wrote smoothed** (rephrasing or style
+>   suggestions), each checked by the author, where content and structure stay the
+>   author's. Whole paragraphs, passages or a text drafted from keywords are NOT a
+>   supporting task: they are `text_gen`.
+> - Audio: removing noise and interference from the author's own recordings.
+>
+> Rule of thumb for borderline cases: *did the human version exist before the AI
+> intervened, and does it keep its content and structure?* Then it is help. Anything
+> not on the list counts as AI-generated content or substantive AI work (§ 2.1 items
+> 1–4) and is not certifiable.
+>
+> **Disclosure.** Supporting tasks beyond plain spelling and grammar checks are
+> disclosed in the last question of every questionnaire (`*_ai_support` →
+> `editing_assist`, § 4). That field is disclosed only: it owes no evidence and never
+> moves the result. Next to every answer the applicant may add an explanation for the
+> auditors; it is never published and never changes an answer.
+>
+> No points, no percentages, no tiers: the questions decide (core work human; AI only
+> from this list; disclosed and evidenced; two independent auditors; a third person
+> decides). Source: `konzept/konzept-massgeblich-menschlich-fuer-silvia-2026-12-03.md`
+> in the project folder. Calibration of this list with the Fachbeirat is pending.
+
 ### 2.2 · Human-Assisted *(new in v0.3)*
 
 A work is **Human-Assisted** when **a human created every piece of expressive
@@ -429,7 +457,7 @@ display copy, and is never localised.)
 
 | `declared_category` | Badge (mark) | One-line meaning (DE) | One-line meaning (EN) |
 |---------------------|--------------|------------------------|------------------------|
-| `human_authored` | **AUCTOR** | Ohne KI erstellt. | Created without AI. |
+| `human_authored` | — (D-140) | Maßgeblich menschlich (D-154). | Substantially human-made (D-154). |
 | `human_assisted` | **AUXITOR** | KI-unterstützt, nicht KI-erzeugt; offengelegt. | AI-assisted, not AI-generated; disclosed. |
 | `human_led` | **DUCTOR** | Menschlich geführt, KI offengelegt. | Human-led, AI disclosed. |
 
