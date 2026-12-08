@@ -35,7 +35,7 @@ public key: gyjrZudUezo/+G0rpfZvKyY1eazV3I8yU15IU//Tlwo=
 ```
 
 The key is published here, in the registry's Impressum, in DNS, and at
-`https://pure-certification.com/api/.well-known/pure-pubkey` while the registry exists.
+`https://verify.pure-certification.com/api/.well-known/pure-pubkey` while the registry exists.
 
 **The verifier refuses the key carried inside a snapshot file, and you should
 too.** Verifying a file against a key taken from that same file proves only that
@@ -68,6 +68,6 @@ blocks force-pushes and deletion.
 
 ## Where this came from
 
-Published automatically by the PURE registry — <https://pure-certification.com> — repository
-`patrick-jaritz/pure-registry-snapshots`. Issued certificates are also verifiable at `https://pure-certification.com/v/<id>` for as long as
+Published automatically by the PURE registry — <https://verify.pure-certification.com> — repository
+`patrick-jaritz/pure-registry-snapshots`. Issued certificates are also verifiable at `https://verify.pure-certification.com/v/<id>` for as long as
 the registry exists. That is a convenience, not the authority; this repository is.
