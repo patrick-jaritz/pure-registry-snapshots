@@ -5,7 +5,7 @@
 > **Kanonische Fassung:** Deutsch (siehe PS-GOV-01, Kopf)
 > **Status:** in Kraft ab dem 26. August 2026
 > **Ersetzt:** —
-> **Bezug:** ISO/IEC 17065:2012 Abschnitt 6.1 (vorbereitend)
+> **Bezug:** orientiert sich an ausgewählten Grundsätzen der ISO/IEC 17065:2012, Abschnitt 6.1; das Register ist nicht akkreditiert
 
 ---
 
@@ -22,11 +22,11 @@ wann eine Person von einem Fall ausgeschlossen ist.
 
 | Rolle | Systemrolle | Befugnis |
 |---|---|---|
-| **Auditorin / Auditor** | `reviewer` | Einreichungen fachlich prüfen und zustimmen oder ablehnen |
-| **Zertifizierungsentscheidung / Ausstellung** | `reviewer`, `admin` | nach Vorliegen von zwei Zustimmungen das Zertifikat ausstellen |
+| **Auditorin / Auditor** | `reviewer` | Offenlegung und Nachweise zum Entstehungsprozess prüfen und zustimmen, nachfordern oder ablehnen |
+| **Zertifizierungsentscheidung / Ausstellung** | `reviewer`, `admin` | nach Vorliegen der erforderlichen Zustimmungen das Zertifikat ausstellen — nur eine Person, die den Fall in keiner Runde geprüft hat (PS-GOV-01 Abschnitt 3) |
 | **Administration** | `admin` | Aussetzung, Entzug, Wiedereinsetzung; Betrieb; Standardverwaltung |
 | **Standardverantwortung** | Geschäftsführung | Freigabe von Standardversionen (PS-GOV-04) |
-| **Fachbeirat** | — | Begutachtung, Einspruchsentscheidung nach PS-GOV-02 Abschnitt 5 |
+| **Fachbeirat** | `board` | Begutachtung, Einspruchsentscheidung nach PS-GOV-02 Abschnitt 5; prüft keine Einreichungen |
 
 Eine Person kann mehrere Rollen innehaben, soweit PS-GOV-01 Abschnitt 3 dem
 nicht entgegensteht. Die Zuweisung erfolgt ausdrücklich und wird protokolliert;
@@ -41,9 +41,9 @@ eine Rolle entsteht nicht durch bloßen Systemzugriff.
 | Anforderung | Mindestmaß | Nachweis |
 |---|---|---|
 | Kenntnis des Echtheitsstandards | die jeweils in Kraft stehende Version vollständig, einschließlich der Ausschlüsse | Einarbeitungsprotokoll |
-| Kenntnis dieser Governance-Dokumente | PS-GOV-01 bis PS-GOV-06 | Einarbeitungsprotokoll |
+| Kenntnis dieser Governance-Dokumente | PS-GOV-01 bis PS-GOV-08 | Einarbeitungsprotokoll |
 | Beurteilung von Nachweisen | Fähigkeit, Herkunft, Vollständigkeit und Beweiswert von Belegen einzuschätzen | Kalibrierungsfälle |
-| Verständnis generativer KI-Systeme | Kenntnis der gängigen Werkzeugklassen und ihrer Spuren; Kenntnis der Grenzen automatischer Detektoren | Einarbeitung + jährliche Auffrischung |
+| Verständnis generativer KI-Systeme | Kenntnis der gängigen Werkzeugklassen und wie sie in Arbeitsabläufen eingesetzt werden; Wissen, warum automatische Detektoren und Wasserzeichen keine Entstehung belegen (Abschnitt 3.4) | Einarbeitung + jährliche Auffrischung |
 | Herkunftsmetadaten | Grundverständnis von C2PA-Manifesten und dem, was ihr Fehlen bedeutet und was nicht | Einarbeitung |
 | Fachliche Domäne | Vertrautheit mit der Werkart (Text, Bild, Audio, Video, Journalismus) | Zuweisung nach Domäne |
 | Sprache | Deutsch und Englisch auf Arbeitsniveau | — |
@@ -62,9 +62,13 @@ veränderlichem Prüfvermerk.
 
 ### 3.4 Grenze der Kompetenz
 
-Automatische KI-Detektoren dürfen **nicht** als alleinige Entscheidungsgrundlage
-verwendet werden. Wer prüft, muss dies wissen und begründen können, warum eine
-Entscheidung auf mehreren voneinander unabhängigen Anhaltspunkten beruht.
+Das Register prüft den Entstehungsprozess, nicht das Werk, und behauptet nie,
+KI technisch zu erkennen. Automatische KI-Detektoren, Wasserzeichen von
+KI-Anbietern und fehlende oder vorhandene Herkunftsmetadaten sind **keine
+Entscheidungsgrundlage**. Sie können höchstens Anlass für eine Rückfrage oder
+Nachforderung sein. Entschieden wird über Offenlegung und Nachweise zum
+Entstehungsprozess. Wer prüft, muss das wissen und jede Entscheidung mit diesen
+Nachweisen begründen können.
 
 ---
 
@@ -94,12 +98,15 @@ abgeschlossenen Fällen, Erläuterung der Nachweisarten und der Bewertungslogik.
 Kalibrierungsfälle** unabhängig und ohne Kenntnis des Ergebnisses der anderen.
 Verglichen werden:
 
-- die vergebene Kategorie und Sicherungsstufe;
+- die Entscheidung (Zustimmung, Nachforderung, Ablehnung);
+- beim Fragebogen in eigenen Worten die Antworten auf die veröffentlichten
+  Prüffragen und die Einstufung jedes offengelegten KI-Teils (Grün, Gelb,
+  Rot);
 - die Einschätzung der Nachweislage;
 - die Gründe für Nachforderungen.
 
-**Zielkorridor:** Übereinstimmung in Kategorie und Sicherungsstufe in
-mindestens vier von fünf Fällen. Wird er nicht erreicht, erfolgt keine
+**Zielkorridor:** Übereinstimmung in der Entscheidung und in der Einstufung
+der KI-Teile in mindestens vier von fünf Fällen. Wird er nicht erreicht, erfolgt keine
 Benennung, sondern eine Nachschulung und ein weiterer Durchgang. Abweichungen
 werden ausgewertet: Ist die Ursache eine Person, folgt Schulung; ist die
 Ursache eine mehrdeutige Regel, folgt eine Klarstellung im Standard nach
@@ -146,7 +153,10 @@ Ausgeschlossen ist, wer:
 3. innerhalb der letzten **24 Monate** in einem Dienst-, Auftrags-,
    Gesellschafts- oder Beteiligungsverhältnis zur antragstellenden Person oder
    deren Organisation stand;
-4. ein wirtschaftliches Interesse am Ausgang der Prüfung hat;
+4. ein wirtschaftliches Interesse am Ausgang der Prüfung hat. Das feste
+   Honorar je abgeschlossener Prüfung, das unabhängig von Ergebnis, Tempo und
+   Kundschaft gezahlt wird, ist kein solches Interesse; Provisionen und
+   ergebnisabhängige Vergütungen zahlt das Register nicht;
 5. sich öffentlich zu diesem konkreten Werk oder zu der Frage seiner
    Urheberschaft in einer Weise geäußert hat, die eine Festlegung erkennen
    lässt;
@@ -217,12 +227,14 @@ Begründung.
 |---|---|---|
 | Rollentrennung im System (`reviewer` / `admin`) | **umgesetzt** | rollenbasierte Zugriffsprüfung an jedem Endpunkt |
 | Zwei unterschiedliche Auditor:innen je Ausstellung | **technisch erzwungen** | — |
-| Fallbezogene Interessenkonflikterklärung | ⚠ **offen** | im System nicht erfasst; bis zur Umsetzung schriftlich je Fall |
+| Fallbezogene Interessenkonflikterklärung | **technisch erzwungen** | ohne Erklärung nimmt das System keine Prüfung an; Abgabe eines Falls wegen Befangenheit im Prüfbereich |
+| Einarbeitung: Lesebestätigung der Dokumente | **technisch erzwungen** | die Bibliothek der Rollen verlangt eine Bestätigung je Textfassung; ein geänderter Text gilt wieder als ungelesen |
 | Kalibrierungsfälle | ⚠ **offen** | Verfahren definiert, erster Durchgang steht aus — er sollte **vor** der ersten echten Ausstellung stattfinden. Wiederholung fristüberwacht (`reviewer_calibration`, fällig 2027-08-26) |
 | Stichprobenkontrolle abgeschlossener Fälle | ⚠ **offen** | fristüberwacht (`review_sampling`, quartalsweise, erstmals fällig 2026-11-26) |
 | Personalverzeichnis mit Benennungen und Nachweisen | ⚠ **offen** | derzeit existieren die Rollen in der Datenbank, aber keine Benennungsakte |
-| Vertraulichkeitsverpflichtung | ⚠ **offen** | Text zu erstellen und zu unterzeichnen |
-| Erfassung der angewandten Standardversion je Prüfung | ⚠ **offen** | die Version ist am Zertifikat gebunden, aber nicht am einzelnen Prüfschritt vermerkt |
+| Vertraulichkeitsverpflichtung | ⚠ **Entwurf** | als § 6 der Kooperationsvereinbarung für Auditor:innen entworfen; anwaltliche Prüfung und Unterzeichnung stehen aus |
+| Festes, ergebnisunabhängiges Honorar | ⚠ **beschlossen** | Anlage 1 der Kooperationsvereinbarung (Entwurf); Abrechnung noch nicht im System |
+| Erfassung der angewandten Standardversion je Prüfung | **umgesetzt** | jede Prüfung speichert Version und Prüfsumme des Standards, der beim Eintritt in die Prüfung festgelegt wurde |
 
 ---
 
@@ -231,3 +243,5 @@ Begründung.
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1 | 2026-08-26 | Erstfassung |
+| 0.1 (Probebetrieb) | 2026-12-09 | Abschnitte 2, 3, 5, 7.2 und 11 an den Stand angeglichen: Detektoren und Wasserzeichen keine Entscheidungsgrundlage; Kalibrierung nach Entscheidung und Einstufung der KI-Teile; festes Honorar kein wirtschaftliches Interesse; Umsetzungsstand nach dem Code |
+| 0.1 (Probebetrieb) | 2026-12-09 | Kopf: Bezug auf ISO/IEC 17065 als „orientiert sich an ausgewählten Grundsätzen“, nicht akkreditiert (Formulierung der Anwältin) |
