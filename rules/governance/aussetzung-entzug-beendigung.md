@@ -5,8 +5,8 @@
 > **Kanonische Fassung:** Deutsch (siehe PS-GOV-01, Kopf)
 > **Status:** in Kraft ab dem 26. August 2026
 > **Ersetzt:** —
-> **Bezug:** ISO/IEC 17065:2012 Abschnitt 7.11; Echtheitsstandard Abschnitt 7
-> (vorbereitend)
+> **Bezug:** orientiert sich an ausgewählten Grundsätzen der ISO/IEC 17065:2012, Abschnitt 7.11;
+> das Register ist nicht akkreditiert; Echtheitsstandard Abschnitt 7
 
 ---
 
@@ -55,7 +55,8 @@ stellt, aber noch nicht geklärt ist:
 4. eine behebbare Verletzung der Markennutzungslizenz besteht fort;
 5. Gefahr im Verzug: die Fortführung würde absehbar Dritte in die Irre führen.
 
-Die Aussetzung ist **befristet**. Regelfrist: **90 Kalendertage**. Ist die
+Die Aussetzung ist **befristet**. Regelfrist: **90 Kalendertage**; für
+Ablauf- und Kampagnenzertifikate gilt PS-GOV-08 (längstens 60 Kalendertage). Ist die
 Klärung bis dahin nicht erfolgt, folgt Wiederherstellung oder Entzug — ein
 unbefristetes Schweben ist unzulässig.
 
@@ -114,9 +115,9 @@ Einwand · das Ausbleiben einer Entgeltzahlung für eine *andere* Einreichung.
 
 | Entscheidung | Zuständig | Vier-Augen-Prinzip |
 |---|---|---|
-| Aussetzung | Rolle `admin` | **soll** — zweite Person bestätigt |
-| Entzug | Rolle `admin` | **soll** — zweite Person bestätigt |
-| Wiedereinsetzung | Rolle `admin` | **soll** — zweite Person bestätigt |
+| Aussetzung | Rolle `admin` | **soll** — zweite Person bestätigt; **muss**, sobald der Status `suspended` gebaut ist |
+| Entzug | Rolle `admin` | **muss** — eine zweite Person mit der Rolle `admin` bestätigt, bevor der Entzug wirkt |
+| Wiedereinsetzung | Rolle `admin` | **muss** — eine zweite Person mit der Rolle `admin` bestätigt, bevor die Wiedereinsetzung wirkt |
 
 Die Wiedereinsetzung ist mindestens so folgenreich wie der Entzug: sie stellt
 eine öffentliche Aussage wieder her, die das Register zuvor zurückgezogen
@@ -224,11 +225,11 @@ findet sich keines.
 | Status als Ableitung aus dem letzten Ledger-Ereignis | **umgesetzt** | — |
 | Benachrichtigung der zertifikatshaltenden Person | **umgesetzt** | bei Entzug, Wiedereinsetzung und Einwand |
 | Status `suspended` | ⚠ **offen** | im System existieren derzeit nur `valid` und `revoked`; eine Aussetzung nach Abschnitt 3 lässt sich noch nicht abbilden |
-| Status `expired` | ⚠ **offen** | eine Laufzeit ist derzeit nicht vorgesehen |
-| Vier-Augen-Prinzip bei Entzug und Wiedereinsetzung | ⚠ **offen** | derzeit genügt eine einzelne Person mit der Rolle `admin` — deshalb steht in Abschnitt 6 „soll", nicht „muss" |
+| Status `expired` | ⚠ **offen** | Werkzertifikate laufen nicht ab; Ablauf-Zertifikate (12 Monate) brauchen den Status, er ist noch nicht gebaut |
+| Vier-Augen-Prinzip bei Entzug und Wiedereinsetzung | **technisch erzwungen** | Entzug, Wiedereinsetzung und Sammelentzug werden erst ausgeführt, wenn eine zweite Person mit der Rolle `admin` bestätigt; die Bestätigung bindet die genauen Angaben, Anfragen verfallen nach 7 Tagen. Für die Aussetzung gilt das erst, wenn der Status gebaut ist |
 | Anhörung mit 14-Tage-Frist | ⚠ **organisatorisch** | verbindlich geregelt, im System nicht abgebildet |
 | Vorfallsregister für Siegelmissbrauch | ⚠ **offen** | — |
-| Plan zur Beendigung des Registerbetriebs (Abschnitt 9.3) | ⚠ **offen** | als Regel festgelegt; der signierte Schlussabzug ist technisch vorbereitet, aber nicht erprobt |
+| Plan zur Beendigung des Registerbetriebs (Abschnitt 9.3) | ⚠ **teilweise** | Ablauf im Betriebshandbuch festgelegt; signierte Abzüge des Ledgers samt Prüfprogramm für die Prüfung ohne Register sind gebaut; ihre laufende öffentliche Ablage und die statische Ersatz-Prüfseite sind beschlossen, aber noch nicht in Betrieb |
 
 ---
 
@@ -237,3 +238,7 @@ findet sich keines.
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1 | 2026-08-26 | Erstfassung |
+| 0.1 (Probebetrieb) | 2026-12-09 | Umsetzungsstand nach dem Code: Vier-Augen-Prinzip bei Entzug und Wiedereinsetzung erzwungen; Ablauf-Zertifikate brauchen `expired`; Fortbestand teilweise |
+| 0.1 (Probebetrieb) | 2026-12-09 | Kopf: Bezug auf ISO/IEC 17065 als „orientiert sich an ausgewählten Grundsätzen“, nicht akkreditiert (Formulierung der Anwältin) |
+| 0.1 (Probebetrieb) | 2026-12-09 | Abschnitt 6: Vier-Augen-Prinzip bei Entzug und Wiedereinsetzung „muss“ statt „soll“, wie im System erzwungen |
+| 0.1 (Probebetrieb) | 2026-12-09 | Abschnitt 3: Verweis auf die kürzere Aussetzungsfrist für Ablauf- und Kampagnenzertifikate (PS-GOV-08) |
