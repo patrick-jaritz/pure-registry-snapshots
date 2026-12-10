@@ -66,6 +66,7 @@ percentage and no pass-mark on a dial.
 
 ### 1.1 · Principles of interpretation
 Where this Standard is ambiguous, it is read in favour of *disclosure over concealment*, *the reader's ability to verify over the applicant's convenience*, and *the narrow reading of what the seal claims*. The Standard does not police literary quality, factual accuracy or editorial choice.
+Nor does a certificate say anything about the quality of a company, the effect of an advertisement, or whether a work is free of third-party rights *(added 2026-12-09 from the management's criteria-catalogue draft; wording for counsel)*.
 
 *(The third sentence above — that the Standard polices neither literary quality nor
 factual accuracy nor editorial choices — already exists as prose in §1. §1.1 does not
@@ -193,6 +194,29 @@ in the work).**
 > from this list; disclosed and evidenced; two independent auditors; a third person
 > decides). Source: `konzept/konzept-massgeblich-menschlich-fuer-silvia-2026-12-03.md`
 > in the project folder. Calibration of this list with the Fachbeirat is pending.
+
+> **DRAFT AMENDMENT D-170 (2026-12-09) — free-text questionnaire and audit questions,
+> development phase, not yet adopted. Supersedes, in the D-154 block above, the closed
+> list as a gate and "anything not on it is not certifiable".** The promise is unchanged
+> (the core work is human, AI is disclosed, no points, no percentages, no AI detection).
+> The list above becomes a **guideline with examples** ("green": help on the human work).
+> New applications answer ONE questionnaire for every work type in their own words
+> (`docs/questionnaire-universal.md`); nothing is refused automatically. Two independent
+> auditors answer four published audit questions, each with a one-sentence reason:
+>
+> - **P1** Did the idea and the concept come from people?
+> - **P2** Did people do the core work of the work type and take the creative decisions?
+> - **P3** Are AI parts subordinate, disclosed and named on the verification page?
+> - **P4** Are the statements plausible and evidenced?
+>
+> Every AI part the applicant discloses gets a colour: **green** (help), **yellow** (AI
+> generated a subordinate element that is not the core work, e.g. a narrator's voice over
+> the author's own text; certifiable when P1, P2 and P4 are clearly met, and named on
+> /v/ as a disclosed field), **red** (AI generated the core work; not certifiable).
+> Approval needs four yeses and no red part. Yellow covers one subordinate element or
+> clearly named minor parts, never the core. The signed value stays `human_authored`; a
+> yellow part is a `true` field of the signed disclosure map, so the signed format does not
+> change. Cases answered on the yes/no questionnaires before D-170 keep their rule.
 
 ### 2.2 · Human-Assisted *(new in v0.3)*
 
