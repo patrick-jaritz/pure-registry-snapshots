@@ -5,8 +5,8 @@
 > **Kanonische Fassung:** Deutsch (siehe PS-GOV-01, Kopf)
 > **Status:** in Kraft ab dem 26. August 2026
 > **Ersetzt:** —
-> **Bezug:** ISO/IEC 17065:2012 Abschnitte 4.5 und 4.6 (vorbereitend);
-> DSGVO
+> **Bezug:** orientiert sich an ausgewählten Grundsätzen der ISO/IEC 17065:2012, Abschnitte 4.5 und 4.6;
+> das Register ist nicht akkreditiert; DSGVO
 
 ---
 
@@ -35,9 +35,14 @@ technisch einfach wäre.
 ### 3.1 Je Zertifikat, auf der Verifizierungsseite `/v/<cert_id>`
 
 - die Zertifikats-ID und der aktuelle Status;
-- Kategorie und Sicherungsstufe;
+- die Kategorie („Maßgeblich menschlich“; bei früher ausgestellten
+  Zertifikaten die frühere Kategorie, als solche gekennzeichnet), die
+  Sicherungsstufe und die Werkart;
 - der Werk-Fingerabdruck (Prüfsumme über den kanonischen Inhalt);
-- das KI-Offenlegungsprofil;
+- das KI-Offenlegungsprofil, einschließlich der offengelegten KI-Teile, die
+  die Auditor:innen als untergeordnet eingestuft haben;
+- bei Kampagnen- und Ablauf-Zertifikaten der vorab festgelegte
+  Geltungsbereich sowie die gezogenen und bestandenen Stichproben;
 - die Herkunftszusammenfassung: Herkunftsmetadaten-Befunde, die **Arten** der
   vorgelegten Nachweise und das Ergebnis der Konsistenzprüfung;
 - Ausstellungszeitpunkt und Position im Ledger;
@@ -49,7 +54,10 @@ technisch einfach wäre.
 
 Der Titel des Werks und die Bezeichnung der zertifikatshaltenden Person werden
 veröffentlicht, soweit die zertifikatshaltende Person dem zugestimmt hat —
-denn genau darin liegt der Zweck des Siegels.
+denn genau darin liegt der Zweck des Siegels. Den Namen der Urheberin oder des
+Urhebers zeigt das Register nur, wenn die zertifikatshaltende Person ihn für
+das einzelne Zertifikat angibt; er ist als ihre Angabe gekennzeichnet, nicht
+signiert und jederzeit änderbar.
 
 ### 3.2 Über das Register
 
@@ -191,10 +199,10 @@ Sicherungskopien im Rahmen ihres Rotationszyklus.
 | Keine personenbezogenen Daten im Ledger; Grundcode statt Freitext | **technisch erzwungen** | Klartext liegt in einer veränderlichen Sammlung, das Ledger führt nur einen Verweis |
 | Öffentlicher Signaturschlüssel, Kopfstand, Prüfpunkte | **umgesetzt** | — |
 | Verschlüsselte Sicherungskopien | **umgesetzt** | — |
-| Aufbewahrungsfristen nach Abschnitt 9 | ⚠ **offen** | als Regel neu festgelegt; automatische Löschung nach Fristablauf ist nicht eingerichtet |
-| Löschung eingereichter Dateien bei Kontolöschung | ⚠ **offen** | zu prüfen und nachzuweisen |
+| Aufbewahrungsfristen nach Abschnitt 9 | ⚠ **offen** | automatische Löschung nach Fristablauf ist nicht eingerichtet; ein Löschkonzept mit kürzeren Fristen liegt als Entwurf vor; die Fristen klärt die Anwältin |
+| Löschung eingereichter Dateien bei Kontolöschung | **umgesetzt** | eine einzige Löschroutine entfernt Konto, Entwürfe, Nachweisdateien, IP-Adressen und Namen; Zertifikate bleiben pseudonym, Zahlungsdaten werden wegen der gesetzlichen Aufbewahrung gesperrt statt gelöscht |
 | Protokollierung administrativer Zugriffe auf Falldaten | ⚠ **teilweise** | Entzug, Wiedereinsetzung und Prüfvermerke werden protokolliert; reine Lesezugriffe nicht |
-| Auftragsverarbeitungsverträge vollständig | ⚠ **offen** | je Dienstleister zu prüfen und abzulegen |
+| Auftragsverarbeitungsverträge vollständig | ⚠ **teilweise** | Übersicht je Dienstleister als Entwurf; Verträge sind noch nicht vollständig abgeschlossen und abgelegt |
 | Hinweis auf die Grenze der Löschbarkeit vor der Einreichung | ⚠ **offen** | in die Einreichungsstrecke aufzunehmen |
 | Aggregierte Kennzahlen veröffentlicht | ⚠ **offen** | Daten werden erhoben, der Bericht steht aus |
 
@@ -205,3 +213,5 @@ Sicherungskopien im Rahmen ihres Rotationszyklus.
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1 | 2026-08-26 | Erstfassung |
+| 0.1 (Probebetrieb) | 2026-12-09 | Abschnitt 3.1 an den Stand angeglichen (eine Kategorie, Werkart, KI-Teile, Geltungsbereich, Name der Urheber:in freiwillig); Umsetzungsstand: Löschroutine |
+| 0.1 (Probebetrieb) | 2026-12-09 | Kopf: Bezug auf ISO/IEC 17065 als „orientiert sich an ausgewählten Grundsätzen“, nicht akkreditiert (Formulierung der Anwältin) |
