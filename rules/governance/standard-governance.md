@@ -5,8 +5,8 @@
 > **Kanonische Fassung:** Deutsch (siehe PS-GOV-01, Kopf)
 > **Status:** in Kraft ab dem 26. August 2026
 > **Ersetzt:** —
-> **Bezug:** ISO/IEC 17065:2012 Abschnitte 7.1 bis 7.4 sowie Anhang zu
-> Zertifizierungsprogrammen (vorbereitend)
+> **Bezug:** orientiert sich an ausgewählten Grundsätzen der ISO/IEC 17065:2012, Abschnitte 7.1 bis 7.4 sowie Anhang zu
+> Zertifizierungsprogrammen; das Register ist nicht akkreditiert
 
 ---
 
@@ -26,9 +26,10 @@ beantwortet diese Frage für PURE.
 | Echtheitsstandard | `/standard/v<n>` | ja | ja — Version und Prüfsumme |
 | Markennutzungslizenz | `/license/v<n>` | ja | ja — Version und Prüfsumme |
 | Fragebogen und Offenlegungsprofil | Teil des Standards | ja | mittelbar |
-| Diese Governance-Dokumente | PS-GOV-01 bis PS-GOV-06 | ja | nein |
+| Prüfprogramme für Kampagnen und Arbeitsabläufe | je ein eigenes, veröffentlichtes Prüfprogramm mit demselben Maßstab wie für Werke (in Vorbereitung) | ja | ja — Prüfgegenstand und Geltungsbereich |
+| Diese Governance-Dokumente | PS-GOV-01 bis PS-GOV-08 | ja | nein |
 | Prüfanleitung und Nachweiskatalog | intern | ja | nein |
-| Entgeltordnung | Preisseite | ja | nein |
+| Entgeltordnung | Preisseite; alle Beträge stammen aus einer einzigen Preisliste, aus der auch der Bezahlvorgang rechnet | ja | nein |
 
 Bindend für die Bewertung eines Werks sind ausschließlich der
 Echtheitsstandard und die Markennutzungslizenz in der Version, die zum
@@ -59,7 +60,7 @@ Abschnitt 4.3 dieses Dokuments abgefedert.
 ### 4.1 Anlass
 
 Ein Änderungsverfahren wird eingeleitet bei: neuen oder veränderten
-KI-Werkzeugklassen, die die bestehenden Kategorien nicht mehr sauber trennen ·
+KI-Werkzeugklassen, die die Abgrenzung zwischen menschlicher Kernleistung und KI-Hilfe verschieben ·
 festgestellten Mehrdeutigkeiten (etwa aus Kalibrierungsabweichungen nach
 PS-GOV-03 Abschnitt 5) · erfolgreichen Einsprüchen mit systematischer Ursache ·
 neuen rechtlichen Anforderungen · Rückmeldungen aus der öffentlichen
@@ -102,6 +103,28 @@ Eine kürzere Frist ist nur im Fall des Abschnitts 4.4 Satz 2 zulässig.
 Jede neue Version veröffentlicht eine maschinenlesbare, zeilengenaue
 Differenz gegenüber der unmittelbar vorhergehenden Version. Änderungen des
 Standards sind damit ohne Vertrauen in das Register nachvollziehbar.
+
+### 4.7 Probebetrieb
+
+Solange das Register im Probebetrieb arbeitet — erkennbar an der
+Kennzeichnung auf jeder Prüfseite und im öffentlichen Register —, gelten die
+Abschnitte 4.3 bis 4.5 **nicht** für Änderungen des Standards und der
+Fragebögen. Solche Änderungen werden direkt umgesetzt. Dafür gilt:
+
+1. Jede Änderung wird mit Datum und Inhalt festgehalten und ist über die
+   Versionsdifferenz nachvollziehbar.
+2. Fälle, die bereits in Prüfung sind, werden nach der Regel zu Ende geprüft,
+   unter der sie eingereicht wurden.
+3. Bereits ausgestellte Zertifikate werden nicht umgedeutet (Abschnitt 6).
+4. Der Fachbeirat wird über jede Änderung mit inhaltlicher Wirkung
+   informiert; seine Stellungnahme kann nachträglich eingeholt werden.
+5. Mit dem Ende des Probebetriebs gilt das volle Verfahren. Die bis dahin
+   direkt umgesetzten Änderungen werden mit der ersten Version danach dem
+   Fachbeirat und der öffentlichen Begutachtung vorgelegt.
+
+Diese Ausnahme steht hier ausdrücklich, statt stillschweigend zu gelten: Ein
+veröffentlichtes Verfahren, das das Register nicht einhält, wäre eine
+unzutreffende Zusicherung.
 
 ---
 
@@ -147,7 +170,7 @@ bedeutete — und nicht nur, was der heutige Standard sagt.
 
 Das Programm wird **mindestens einmal jährlich** vollständig überprüft.
 Gegenstand: Entwicklung der KI-Werkzeuglandschaft und ihre Auswirkung auf die
-Trennschärfe der Kategorien · Kalibrierungsabweichungen · Einsprüche und
+Trennschärfe des Maßstabs · Kalibrierungsabweichungen · Einsprüche und
 Einwände · Rückmeldungen aus der Praxis · Änderungen im Rechtsrahmen.
 
 Das Ergebnis wird protokolliert, auch wenn es lautet, dass keine Änderung
@@ -174,9 +197,10 @@ abrufbar. Das Register erhebt dafür kein Entgelt.
 | Verweis auf Standard- und Lizenzversion auf der Verifizierungsseite | **umgesetzt** | seit Standard v0.2 |
 | Öffentliche Begutachtung, 30 Tage | ⚠ **offen** | für v0.2 durchgeführt, aber als Verfahren nicht dokumentiert; kein öffentlicher Eingang für Stellungnahmen |
 | Vorlaufzeit von 30 Tagen zwischen Freigabe und Inkrafttreten | ⚠ **offen** | als Regel neu; bisher nicht durchgängig eingehalten |
-| Protokollierte Begutachtung durch den Fachbeirat | ⚠ **offen** | Sitzungsprotokolle liegen nicht vor |
+| Protokollierte Begutachtung durch den Fachbeirat | ⚠ **teilweise** | das Panel hält Stellungnahmen an die Prüfsumme des Textes gebunden fest; veröffentlichte Sitzungszusammenfassungen liegen nicht vor |
+| Ausnahme im Probebetrieb (4.7) | ⚠ **organisatorisch** | Änderungen an Standard und Fragebögen werden direkt umgesetzt und im Entscheidungsregister des Registers festgehalten; die Vorlage an Fachbeirat und Öffentlichkeit erfolgt nach dem Probebetrieb |
 | Jährliche Programmüberprüfung | ⚠ **offen** | fristüberwacht (`programme_review`), erstmals fällig 2027-08-26 |
-| Entgeltordnung als versionierter Programmbestandteil | ⚠ **offen** | Preise sind veröffentlicht, aber nicht versioniert |
+| Entgeltordnung als versionierter Programmbestandteil | ⚠ **teilweise** | alle Preise stehen in einer Datei, deren Änderungen nachvollziehbar sind; eine öffentliche Versionsliste der Preise fehlt |
 
 ---
 
@@ -185,3 +209,6 @@ abrufbar. Das Register erhebt dafür kein Entgelt.
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1 | 2026-08-26 | Erstfassung |
+| 0.1 (Probebetrieb) | 2026-12-09 | Abschnitte 2, 4.1, 7 und 9 an den Stand angeglichen: Prüfprogramme für Kampagnen und Arbeitsabläufe, PS-GOV-01 bis -08, eine Preisliste; Umsetzungsstand |
+| 0.1 (Probebetrieb) | 2026-12-09 | Abschnitt 4.7: Ausnahme im Probebetrieb für Änderungen an Standard und Fragebögen |
+| 0.1 (Probebetrieb) | 2026-12-09 | Kopf: Bezug auf ISO/IEC 17065 als „orientiert sich an ausgewählten Grundsätzen“, nicht akkreditiert (Formulierung der Anwältin) |
