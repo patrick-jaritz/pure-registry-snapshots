@@ -53,7 +53,7 @@ unzulässig; eine Position ist eine persönliche Erklärung.
 | Klasse | Gegenstand | Rolle des Beirats |
 |---|---|---|
 | **STANDARD** | Echtheitsstandard, Kategorien- und KO-Kriterien, Sicherungsstufen, Offenlegungsprofil eines neuen Mediums, Fragebögen nach Standard Abschnitt 5 | Stellungnahme nach PS-GOV-04 Abschnitt 4.3 |
-| **GOVERNANCE** | PS-GOV-01 bis PS-GOV-07, diese Ordnung, jährliche Unparteilichkeitsüberprüfung | Stellungnahme; bei der jährlichen Unparteilichkeitsüberprüfung zusätzlich ausdrückliche Bestätigung |
+| **GOVERNANCE** | PS-GOV-01 bis PS-GOV-08, diese Ordnung, jährliche Unparteilichkeitsüberprüfung | Stellungnahme; bei der jährlichen Unparteilichkeitsüberprüfung zusätzlich ausdrückliche Bestätigung |
 | **LEGAL** | AGB, Datenschutzerklärung, Lizenz, Widerrufsbelehrung | **Kenntnisnahme** — siehe Abschnitt 3.1 |
 | **COPY** | öffentliche Formulierungen, Bezeichnungen, Aussagen über die Bedeutung des Siegels | beratend, ohne Beschluss |
 | **QUESTION** | offene Entscheidungen des Registers | Beratung mit Mehrheitsbild |
@@ -296,3 +296,4 @@ verbindlich, nicht fakultativ.
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1 | 2026-08-29 | Erstfassung. Entwurf; tritt mit Beschluss der Sitzung Nr. 1 in Kraft. Abschnitte 4.4 und 5.1 gegenüber dem ersten Entwurf präzisiert, nachdem eine Prüfung zeigte, dass die Frist nicht durchgesetzt und der ersetzte Text nicht aufbewahrt wurde |
+| 0.1 (Probebetrieb) | 2026-12-09 | Klasse GOVERNANCE umfasst PS-GOV-01 bis -08 |
