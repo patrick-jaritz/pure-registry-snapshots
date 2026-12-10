@@ -10,8 +10,7 @@
 > Übersetzung ist geplant und wird als Übersetzung gekennzeichnet.
 > **Status:** in Kraft ab dem 26. August 2026
 > **Ersetzt:** —
-> **Bezug:** ISO/IEC 17065:2012 Abschnitte 4.2 und 5.2 (vorbereitend, ohne
-> Anspruch auf Konformität — siehe Abschnitt 10)
+> **Bezug:** orientiert sich an ausgewählten Grundsätzen der ISO/IEC 17065:2012, Abschnitte 4.2 und 5.2; das Register ist nicht akkreditiert
 
 ---
 
@@ -39,9 +38,10 @@ keinen Aussagewert.
 Daraus folgen drei Sätze, die das Register als bindend behandelt:
 
 1. **Eine Zertifizierungsentscheidung darf nicht davon abhängen, wer den
-   Antrag stellt** — sondern ausschließlich davon, ob die vorgelegten
-   Nachweise die beantragte Kategorie nach dem jeweils in Kraft stehenden
-   Echtheitsstandard tragen.
+   Antrag stellt** — sondern ausschließlich davon, ob Offenlegung und
+   Nachweise belegen, dass das Werk nach dem jeweils in Kraft stehenden
+   Echtheitsstandard entstanden ist. Geprüft wird der Entstehungsprozess,
+   nicht das Werk; das Register behauptet nicht, KI technisch zu erkennen.
 2. **Das Register verkauft keine positiven Entscheidungen.** Das Entgelt
    entgilt die Prüfung, nicht das Ergebnis. Eine abgelehnte Einreichung wird
    nicht rückerstattet, und eine Ablehnung darf für das Register nicht teurer
@@ -56,16 +56,19 @@ Daraus folgen drei Sätze, die das Register als bindend behandelt:
 | Funktion | Wer | Trennung |
 |---|---|---|
 | Antragsannahme und Vollständigkeitsprüfung | Register (Betrieb) | — |
-| Fachliche Prüfung der Einreichung | Auditorin/Auditor (Rolle `reviewer`) | mindestens **zwei voneinander unabhängige** Auditor:innen müssen zustimmen |
-| Zertifizierungsentscheidung und Ausstellung | Rolle `reviewer` oder `admin` | **soll** nicht durch dieselbe Person erfolgen, die den Fall geprüft hat (siehe Abschnitt 10) |
+| Fachliche Prüfung der Einreichung | Auditorin/Auditor (Rolle `reviewer`) | mindestens **zwei voneinander unabhängige** Auditor:innen müssen zustimmen; die zweite sieht das Urteil der ersten erst nach ihrer eigenen Abgabe |
+| Zertifizierungsentscheidung und Ausstellung | eine am Fall unbeteiligte Auditor:in oder die Geschäftsführung (Rolle `reviewer` oder `admin`) | **darf nicht** durch eine Person erfolgen, die den Fall in irgendeiner Runde geprüft hat oder ihn selbst eingereicht hat; die Entscheidung wird mit Bestätigungen dokumentiert |
 | Aussetzung, Entzug, Wiedereinsetzung | Rolle `admin` | siehe PS-GOV-05 |
 | Entwicklung des Standards | Geschäftsführung, begutachtet durch den Fachbeirat | siehe PS-GOV-04 |
 | Bearbeitung von Einsprüchen | Person, die an der angefochtenen Entscheidung **nicht** mitgewirkt hat | siehe PS-GOV-02 |
 
-Eine einzelne Zustimmung reicht für keine Ausstellung. Widerspricht eine
-Auditor:in, ist die Einreichung abgelehnt; ein „Übersteuern" durch die
-Geschäftsführung ist nicht vorgesehen und wäre ein meldepflichtiger Verstoß
-nach Abschnitt 9.
+Eine einzelne Zustimmung reicht für keine Ausstellung. Bei Anträgen auf dem
+Fragebogen in eigenen Worten (seit 9.12.2026) entscheidet die Mehrheit von
+zwei Auditor:innen; sind sich die beiden uneinig, entscheidet eine **dritte,
+bisher unbeteiligte Auditor:in** — nie der Fachbeirat. Bei Anträgen auf den früheren Ja/Nein-Fragebögen beendet
+eine Ablehnung durch eine Auditor:in den Fall. Ein „Übersteuern" durch die
+Geschäftsführung ist in keinem Fall vorgesehen und wäre ein meldepflichtiger
+Verstoß nach Abschnitt 9.
 
 ---
 
@@ -114,8 +117,9 @@ Stand v0.1:
 |---|---|---|---|---|
 | U1 | Das Register wird von den Antragstellenden bezahlt und hat ein wirtschaftliches Eigeninteresse an Ausstellungen | Eigeninteresse | **hoch** — strukturell, nicht beseitigbar | Entgelt für Prüfung, nicht für Ergebnis (Abschnitt 2.2); Zwei-Personen-Zustimmung; Veröffentlichung der Ablehnungsquote im Transparenzbericht |
 | U2 | Wenige große Kunden (Verlag, Newsroom) erzeugen Konzentrationsabhängigkeit | Eigeninteresse | mittel, steigend | Kennzahl „Umsatzanteil größter Kunde" in der Managementbewertung; ab 25 % Anteil Vorlage an den Fachbeirat |
-| U3 | Personelle Doppelrolle: Personen, die das System entwickeln und betreiben, sind zugleich Mitglied des Fachbeirats | Selbstprüfung | **hoch** | Betroffene Mitglieder stimmen in Unparteilichkeitsfragen und bei Einsprüchen nicht mit (Abschnitt 8); Offenlegung auf der Fachbeiratsseite |
-| U4 | Sehr kleine Organisation: dieselbe Person kann prüfen, entscheiden und widerrufen | Selbstprüfung | **hoch** | Zwei-Personen-Zustimmung technisch erzwungen; Trennung von Prüfung und Ausstellung derzeit organisatorisch, nicht technisch (Abschnitt 10) |
+| U3 | Personelle Doppelrolle: Personen, die das System entwickeln und betreiben oder als Auditor:in prüfen, sind zugleich Mitglied des Fachbeirats | Selbstprüfung | **hoch** | Betroffene Mitglieder stimmen in Unparteilichkeitsfragen und bei Einsprüchen nicht mit (Abschnitt 8); Offenlegung auf der Fachbeiratsseite |
+| U4 | Sehr kleine Organisation: dieselbe Person kann prüfen, entscheiden und widerrufen | Selbstprüfung | **hoch** | Zwei-Personen-Zustimmung, Trennung von Prüfung und Ausstellung und Bestätigung von Entzug und Wiedereinsetzung durch eine zweite Person technisch erzwungen (Abschnitt 10); setzt mindestens zwei Konten mit Rolle `admin` und eine dritte Person für die Ausstellung voraus |
+| U9 | Vergütung der Auditor:innen könnte vom Ergebnis, vom Tempo oder von der Kundschaft abhängen | Eigeninteresse | mittel | festes Honorar je abgeschlossener Prüfung, unabhängig von Ergebnis, Tempo und Kundin; keine Provision, kein Bonus (PS-GOV-03 Abschnitt 7.2 Nr. 4) |
 | U5 | Persönliche Bekanntschaft mit Antragstellenden im kleinen österreichischen Markt | Vertrautheit | mittel | Fallbezogene Interessenkonflikterklärung nach PS-GOV-03; Ausschluss und Übergabe an die zweite Auditor:in |
 | U6 | Öffentlicher Druck, Referenzkunden nennen zu können | Interessenvertretung | mittel | Keine Nennung zertifizierter Kundschaft in der Vermarktung ohne deren Zustimmung; das öffentliche Register ist die einzige Referenzliste |
 | U7 | Druck einer wirtschaftlich bedeutenden Partei, einen Entzug zu unterlassen oder zu erzwingen | Einschüchterung | mittel | Entzugsgründe abschließend nach PS-GOV-05; jede Entscheidung erzeugt einen unveränderlichen Ledger-Eintrag |
@@ -132,8 +136,9 @@ Das Register hält die folgenden Maßnahmen dauerhaft vor:
 
 1. **Zwei-Personen-Zustimmung.** Eine Ausstellung setzt die Zustimmung von
    mindestens zwei unterschiedlichen Auditor:innen voraus. Die Prüfung
-   erfolgt für jede Person getrennt; eine zweite Zustimmung derselben Person
-   wird abgewiesen.
+   erfolgt für jede Person getrennt; die zweite Auditor:in sieht das Urteil
+   der ersten erst nach ihrer eigenen Abgabe; eine zweite Zustimmung
+   derselben Person wird abgewiesen.
 2. **Fallbezogene Interessenkonflikterklärung** vor jeder Prüfung
    (PS-GOV-03 Abschnitt 7).
 3. **Geschlossenes Vokabular für Entzugsgründe.** Freitext gelangt nie in das
@@ -252,10 +257,11 @@ eine unzutreffende Zusicherung wäre.
 
 | Regel | Stand | Anmerkung |
 |---|---|---|
-| Zwei-Personen-Zustimmung vor Ausstellung | **technisch erzwungen** | zwei verschiedene Auditor:innen erforderlich; eine Ablehnung beendet den Fall |
-| Ausstellung durch eine an der Prüfung unbeteiligte Person | ⚠ **offen** | derzeit darf jede Person mit der Rolle `reviewer` oder `admin` ausstellen, auch eine der Auditor:innen |
-| Entzug im Vier-Augen-Prinzip | ⚠ **offen** | derzeit genügt eine einzelne Person mit der Rolle `admin`; gleiches gilt für die Wiedereinsetzung |
-| Fallbezogene Interessenkonflikterklärung | ⚠ **offen** | organisatorisch vorgesehen, im System noch nicht erfasst |
+| Zwei-Personen-Zustimmung vor Ausstellung | **technisch erzwungen** | zwei verschiedene Auditor:innen erforderlich; das Urteil der ersten wird der zweiten bis zur eigenen Abgabe vorenthalten |
+| Dritte Auditor:in bei Uneinigkeit (Fragebogen in eigenen Worten) | **technisch erzwungen** | ein 1:1 bleibt „in Prüfung“, bis eine dritte, unbeteiligte Auditor:in entscheidet |
+| Ausstellung durch eine an der Prüfung unbeteiligte Person | **technisch erzwungen** | wer den Fall in irgendeiner Runde geprüft oder selbst eingereicht hat, kann nicht ausstellen; die Entscheidung wird mit Bestätigungen protokolliert |
+| Entzug im Vier-Augen-Prinzip | **technisch erzwungen** | Entzug, Wiedereinsetzung und Sammelentzug werden erst ausgeführt, wenn eine zweite Person mit der Rolle `admin` bestätigt; Anfragen verfallen nach 7 Tagen. Setzt zwei Admin-Konten voraus |
+| Fallbezogene Interessenkonflikterklärung | **technisch erzwungen** | ohne Erklärung nimmt das System keine Prüfung an; Erklärung und Zeitpunkt werden zur Prüfung gespeichert |
 | Grundcode statt Freitext im Ledger | **technisch erzwungen** | geschlossenes Vokabular, Freitext nur im veränderlichen Prüfvermerk |
 | Unveränderliches Entscheidungsprotokoll | **technisch erzwungen** | hash-verkettetes, anfügbares Ledger mit öffentlichem Kopfstand |
 | Risikoregister Unparteilichkeit | **eingerichtet** | Abschnitt 5; erste Überprüfung fällig 2027-08-26 |
@@ -271,3 +277,5 @@ eine unzutreffende Zusicherung wäre.
 |---|---|---|
 | 0.1 | 2026-08-26 | Erstfassung |
 | 0.1 (Probebetrieb) | 2026-11-11 | Prüfende heißen Auditor:innen; Abschnitt 8: Trennung von Fachbeirat und Auditor:innen, Doppelrolle |
+| 0.1 (Probebetrieb) | 2026-12-09 | Abschnitte 2, 3, 5, 6 und 10 an den Stand angeglichen: Prüfung des Entstehungsprozesses; dritte Auditor:in bei Uneinigkeit (Fragebogen in eigenen Worten); Ausstellung nur durch Unbeteiligte; Risiko U9 Vergütung; Umsetzungsstand nach dem Code |
+| 0.1 (Probebetrieb) | 2026-12-09 | Kopf: Bezug auf ISO/IEC 17065 als „orientiert sich an ausgewählten Grundsätzen“, nicht akkreditiert (Formulierung der Anwältin) |
