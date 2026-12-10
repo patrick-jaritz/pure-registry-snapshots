@@ -5,7 +5,7 @@
 > **Kanonische Fassung:** Deutsch (siehe PS-GOV-01, Kopf)
 > **Status:** in Kraft ab dem 26. August 2026
 > **Ersetzt:** —
-> **Bezug:** ISO/IEC 17065:2012 Abschnitt 7.13 (vorbereitend)
+> **Bezug:** orientiert sich an ausgewählten Grundsätzen der ISO/IEC 17065:2012, Abschnitt 7.13; das Register ist nicht akkreditiert
 
 ---
 
@@ -25,7 +25,7 @@ Berechtigte, Fristen und Entscheidungswege und werden getrennt geführt.
 
 | Verfahren | Wer kann es einleiten | Gegenstand |
 |---|---|---|
-| **Einspruch** (*appeal*) | die von der Entscheidung betroffene Person oder Organisation | eine Entscheidung des Registers über die eigene Einreichung oder das eigene Zertifikat — Ablehnung, Aussetzung, Entzug, Verweigerung der Wiedereinsetzung, Einstufung in eine andere Kategorie oder Sicherungsstufe als beantragt |
+| **Einspruch** (*appeal*) | die von der Entscheidung betroffene Person oder Organisation | eine Entscheidung des Registers über die eigene Einreichung oder das eigene Zertifikat — Ablehnung, Aussetzung, Entzug, Verweigerung der Wiedereinsetzung, Ausstellung mit einer anderen Sicherungsstufe als beantragt |
 | **Beschwerde** (*complaint*) | jede Person | alles andere: Bearbeitungsdauer, Verhalten von Auditor:innen, Erreichbarkeit, Entgelte, Datenschutz, Verstöße gegen PS-GOV-01 |
 | **Einwand** (*challenge*) | jede Person, ohne Anmeldung | die Behauptung, ein **bestehendes** Zertifikat sei zu Unrecht ausgestellt oder inzwischen unrichtig |
 
@@ -40,8 +40,12 @@ eines fremden Zertifikats. Er wird in Abschnitt 8 gesondert geregelt.
 ### 3.1 Berechtigung und Frist
 
 Einspruchsberechtigt ist, wer Adressat der Entscheidung ist. Die Frist beträgt
-**30 Kalendertage ab Zugang der Entscheidung**. Eine verspätete Einbringung
-wird als Beschwerde behandelt, wenn sie inhaltlich dazu geeignet ist.
+**30 Kalendertage ab Zugang der Entscheidung**; maßgeblich ist das Datum der
+Entscheidung, wie es das Register führt. Ein verspäteter Einspruch wird nicht
+zurückgewiesen und nicht übergangen: Er wird als verspätet vermerkt, bestätigt,
+und das Register entscheidet, ob er dennoch zugelassen, als Beschwerde
+weitergeführt oder als unzulässig erledigt wird. Die einbringende Person erfährt,
+welcher dieser Wege gilt, und warum.
 
 ### 3.2 Form
 
@@ -134,7 +138,7 @@ Die Entscheidung ergeht in Textform und ist zu begründen. Möglich sind:
 | Ergebnis | Folge |
 |---|---|
 | **Stattgegeben** | Die angefochtene Entscheidung wird aufgehoben. Bei zu Unrecht abgelehnter Einreichung wird der Fall erneut geprüft — durch andere Auditor:innen als beim ersten Mal. Bei zu Unrecht entzogenem Zertifikat erfolgt die Wiedereinsetzung; sie erzeugt ein eigenes Ledger-Ereignis, der Entzug bleibt als historische Tatsache sichtbar. |
-| **Teilweise stattgegeben** | Zum Beispiel: Ausstellung erfolgt, aber in einer anderen Kategorie oder Sicherungsstufe als beantragt. Die Abweichung wird begründet. |
+| **Teilweise stattgegeben** | Zum Beispiel: Ausstellung erfolgt, aber mit einer anderen Sicherungsstufe als beantragt. Die Abweichung wird begründet. |
 | **Abgewiesen** | Die Entscheidung bleibt bestehen. Der Bescheid nennt die tragenden Gründe und die Fundstelle im Standard. |
 
 Wird einem Einspruch stattgegeben, prüft das Register zusätzlich, ob die
@@ -198,11 +202,11 @@ Ergebnisverteilung sowie die mittlere Bearbeitungsdauer.
 |---|---|---|
 | Einwand gegen ein bestehendes Zertifikat | **umgesetzt** | öffentlicher Eingang, Ratenbegrenzung, Benachrichtigung von Register und zertifikatshaltender Person |
 | Wiedereinsetzung nach erfolgreichem Einspruch | **umgesetzt** | eigenes Ledger-Ereignis; der Entzug bleibt sichtbar |
-| Einspruch und Beschwerde | ⚠ **offen** | derzeit ausschließlich per E-Mail; kein eigener Eingang im System, keine Vorgangsnummer, keine automatische Fristüberwachung |
+| Einspruch und Beschwerde | ⚠ **gebaut, ruhend** | Eingang mit Vorgangsnummer (`EIN-`/`BES-JJJJ-NNNN`), Fristberechnung in österreichischen Werktagen, Mitteilung an die einbringende Person und pseudonymisierte Fallakte für das benannte Beiratsmitglied sind gebaut, aber ausgeschaltet; bis zur Einschaltung per E-Mail |
 | Entscheidung durch unbeteiligte Person | ⚠ **organisatorisch** | verbindlich geregelt, technisch nicht erzwungen |
 | Benennung von Fachbeiratsmitgliedern für Einspruchsentscheidungen | ⚠ **offen** | die Benennung nach Abschnitt 5.2 ist noch nicht erfolgt |
 | Aggregierte Veröffentlichung | ⚠ **offen** | Daten werden erhoben, der Bericht ist noch nicht veröffentlicht |
-| Register der Vorgänge mit Fristüberwachung | ⚠ **offen** | Einwände werden erfasst, Einsprüche und Beschwerden noch nicht strukturiert |
+| Register der Vorgänge mit Fristüberwachung | ⚠ **gebaut, ruhend** | Einwände werden erfasst; für Einsprüche und Beschwerden mit dem Eingang oben |
 
 ---
 
@@ -212,3 +216,6 @@ Ergebnisverteilung sowie die mittlere Bearbeitungsdauer.
 |---|---|---|
 | 0.1 | 2026-08-26 | Erstfassung |
 | 0.1 (Probebetrieb) | 2026-11-11 | Prüfende heißen Auditor:innen; Abschnitt 5: Auditor:innen im Fachbeirat sind stets operativ |
+| 0.1 (Probebetrieb) | 2026-12-09 | Eine Kategorie: Abschnitte 2 und 7 ohne Kategorienwechsel; Umsetzungsstand: Einspruchseingang gebaut und ruhend |
+| 0.1 (Probebetrieb) | 2026-12-09 | Kopf: Bezug auf ISO/IEC 17065 als „orientiert sich an ausgewählten Grundsätzen“, nicht akkreditiert (Formulierung der Anwältin) |
+| 0.1 (Probebetrieb) | 2026-12-09 | Abschnitt 3.1: verspäteter Einspruch wird vermerkt und entschieden (zulassen, als Beschwerde weiterführen oder unzulässig), wie im gebauten Eingang |
