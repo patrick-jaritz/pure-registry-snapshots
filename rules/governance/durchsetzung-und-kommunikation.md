@@ -3,7 +3,7 @@
 > **Dokument-ID:** PS-GOV-08
 > **Dokumentversion:** 0.1
 > **Kanonische Fassung:** Deutsch (siehe PS-GOV-01, Kopf)
-> **Status:** Entwurf — in Kraft vor der ersten Programmzertifizierung
+> **Status:** Entwurf — in Kraft vor dem ersten Ablauf- oder Kampagnenzertifikat
 > **Ersetzt:** —
 > **Bezug:** PS-GOV-02, PS-GOV-05, PS-GOV-06, PS-GOV-07;
 > `docs/newsroom-risk-plan.md` R2
@@ -20,10 +20,18 @@ Vorfall. Eine Durchsetzungsordnung, die während eines Vorfalls geschrieben wird
 ist eine Rechtfertigung. Der Unterschied ist von außen erkennbar, und er ist der
 einzige Grund, dieses Dokument früh zu schreiben.
 
-**Anwendungsbereich:** Programmzertifizierungen (redaktionelle Programme) und, wo
-ausdrücklich genannt, Einzelzertifikate. Für Einzelzertifikate bleibt PS-GOV-05
-maßgeblich; diese Ordnung ergänzt sie um die Stufen, die ein fortlaufendes Programm
-braucht.
+**Anwendungsbereich:** Zertifizierungen, die über ein einzelnes Werk
+hinausreichen — **Ablauf-Zertifikate** („geprüfter Arbeitsablauf“, etwa PURE 365
+und BUSINESS), **Kampagnenzertifikate** und redaktionelle Programme; diese Ordnung
+nennt sie zusammen *Programmzertifizierungen*, die zertifizierte Organisation
+*Stelle* und ihre Aussagen über einzelne Inhalte *Erklärungen*. Wo ausdrücklich
+genannt, gilt sie auch für Einzelzertifikate. Für Einzelzertifikate bleibt
+PS-GOV-05 maßgeblich; diese Ordnung ergänzt sie um die Stufen, die ein
+fortlaufendes Programm braucht.
+
+**Meldepflicht.** Eine Stelle mit Ablauf-Zertifikat meldet wesentliche
+Änderungen ihres Arbeitsablaufs binnen **30 Tagen**. Eine versäumte Meldung ist
+ein Befund der Stufe 1. Stichproben werden nicht angekündigt.
 
 ---
 
@@ -49,7 +57,7 @@ braucht.
 | **1 — Feststellung** | ein Befund in der Stichprobe oder ein begründeter Hinweis | Mitteilung an die Stelle; Gelegenheit zur Äußerung | Auditor:in | Äußerung binnen **10 Arbeitstagen** |
 | **2 — Korrektur** | Befund bestätigt, Einzelfall | betroffene Erklärung wird widerrufen; die Stelle korrigiert öffentlich | Auditor:in | Umsetzung binnen **20 Arbeitstagen** |
 | **3 — Verschärfte Stichprobe** | Befundquote über der veröffentlichten Schwelle | Stichprobenumfang verdoppelt sich für die nächste Periode, **auf Kosten der Stelle** | Geschäftsführung | eine Periode |
-| **4 — Aussetzung des Erklärungsrechts** | Wiederholung, oder Frist der Stufe 2 versäumt | **keine neuen Erklärungen**; bestehende bleiben gültig und werden als „Programm ausgesetzt" gekennzeichnet | Geschäftsführung, nach Anhörung | bis zur Behebung, längstens **6 Monate** |
+| **4 — Aussetzung des Erklärungsrechts** | Wiederholung, oder Frist der Stufe 2 versäumt | **keine neuen Erklärungen**; bestehende bleiben gültig und werden als „Programm ausgesetzt" gekennzeichnet | Geschäftsführung, nach Anhörung | bis zur Behebung, längstens **60 Kalendertage**; danach Wiedereinsetzung oder Stufe 5 |
 | **5 — Entzug** | systematisch, oder vorsätzliche Falscherklärung | Programm entzogen; Erklärungen des betroffenen Zeitraums werden widerrufen | Geschäftsführung, nach Anhörung; Fachbeirat wird unterrichtet | endgültig |
 
 **Anhörung vor Stufe 4 und 5** ist zwingend (PS-GOV-05 Abschnitt 4). Sie entfällt
@@ -180,7 +188,7 @@ Danach: jährlich, und nach jedem realen Vorfall.
 | Live abgeleiteter Status (Abschnitt 5) | ✅ technisch erzwungen für Zertifikate (`resolve_statuses`) |
 | Manipulationssicherheit des Widerrufs | ✅ `event_type` liegt im signierten Material (`_V2_SIGNED_FIELDS`) |
 | **Aussetzung des Erklärungsrechts (Stufe 4)** | ⚠ offen — das Programmobjekt existiert noch nicht |
-| **Entzug eines Zeitraums als EIN Ereignis (Stufe 5)** | ⚠ offen — heute nur zertifikatsweise; siehe Risikoplan R1.4 |
+| Entzug eines Zeitraums als EIN Ereignis (Stufe 5) | ✅ technisch möglich (Sammelentzug mit Pflicht-Zeitfenster, Vorschau und Bestätigung durch eine zweite Person) |
 | Trennung Vertrieb / Entscheidung (Abschnitt 4) | ⚠ offen — organisatorisch |
 | Holding-Aussage beschlossen (7.1) | ✅ mit diesem Dokument |
 | Übung durchgeführt (Abschnitt 8) | ⚠ offen — vor der ersten Programmzertifizierung |
@@ -192,3 +200,5 @@ Danach: jährlich, und nach jedem realen Vorfall.
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1 | 2026-08-30 | Erstfassung. Entwurf; tritt vor der ersten Programmzertifizierung in Kraft |
+| 0.1 (Probebetrieb) | 2026-12-09 | Umsetzungsstand: Entzug eines Zeitraums als ein Ereignis ist gebaut |
+| 0.1 (Probebetrieb) | 2026-12-09 | Anwendungsbereich auf Ablauf- und Kampagnenzertifikate ausgerichtet; Meldepflicht 30 Tage; Aussetzung längstens 60 Kalendertage (Entscheidung vom 9.12.2026 zu Kampagnen- und Ablauf-Zertifikaten) |
