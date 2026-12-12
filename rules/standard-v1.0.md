@@ -114,6 +114,31 @@ long-standing publishing practices and raise attribution questions, not AI
 questions. A ghostwritten book with no AI involvement is Human-Authored, and the
 seal makes no claim about the name on the cover.
 
+> **DRAFT AMENDMENT D-205 (2026-12-10) — material from others, development phase, not
+> yet adopted.** A work may contain material its applicant did not make: bought stock
+> images, commissioned photos, licensed music, graphics, texts or footage by third
+> parties. Such material is part of the work and is held to the same standard as the
+> rest of it:
+>
+> 1. **Disclosed with its origin.** The applicant states what the material is, where it
+>    comes from (supplier, agency, image or licence number, link) and what they know
+>    about how it was made (questionnaire `universal.v1`, questions 2a and 2b).
+> 2. **The supplier signs nothing.** The applicant's attestation covers the whole work,
+>    including what they bought or commissioned, to the best of their knowledge. A
+>    supplier's own statement (an agency label, a contract clause, a photographer's
+>    confirmation) is evidence, not a second attestation.
+> 3. **The source is enough where files may not be passed on.** Where a licence forbids
+>    passing on the files, the auditors are given the source (link, image number,
+>    invoice) instead of the material.
+> 4. **The material itself must be substantially human-made.** Material an AI generated
+>    is an AI part of the work like any other: the applicant ticks it in question 6, and
+>    the auditors judge it by P1–P4 (D-170). A subordinate element may be yellow and is
+>    then named on the verification page; material that carries the core work is red.
+>    Material whose origin cannot be stated at all does not meet P4 until it is clarified.
+>
+> Packaging and cover art keep their rule above. The answer to question 2a is read by the
+> auditors only; nothing on the certificate or on `/v/` changes because of it.
+
 ### 2.1 · Human-Authored
 
 A work is **Human-Authored** when **no generative artificial intelligence
@@ -584,6 +609,52 @@ PS-GOV-02 hearing right and must be decided separately with the Fachbeirat.
      The work file fingerprint above (D-038) is a first step: it binds a certificate to
      one exact file, but an edited file simply has a different hash, so surveillance of
      later versions still rests on the holder. -->
+
+> **DRAFT AMENDMENT D-206 (2026-12-10) — changes after certification, development
+> phase, not yet adopted.** A certificate describes the version of the work that was
+> examined. Its fingerprints (§ 8) bind it to that exact version: any change, even a
+> single character, gives a different fingerprint, and that alone says nothing about how
+> the work was made. What decides is whether the change touches what the auditors judged.
+>
+> **No new examination is needed** when the content the auditors judged stays the same,
+> for example:
+>
+> - corrections of spelling, punctuation and typing errors, and of single facts (a date,
+>   a name, a figure) in single places;
+> - typesetting, layout, page format, image size or a new file format of the same
+>   content, including print and e-book editions of the same text;
+> - a new cover or new packaging (§ 2.0); AI involvement in it is still disclosed;
+> - metadata, imprint, blurb or price;
+> - removing parts, as long as what remains was examined.
+>
+> The seal may then be used on the changed version. The certificate keeps naming the
+> examined version.
+>
+> **A new examination is needed** when something the auditors judged changes, for
+> example:
+>
+> - new or rewritten passages, chapters, images, scenes or tracks beyond single
+>   corrections, or a new edition with substantial revision;
+> - a new translation, or an adaptation into another medium (an audiobook of a book, a
+>   film of a script): the new performance is new core work;
+> - any new AI part, or a use of AI other than the one disclosed;
+> - core work by people other than those named, or new material from others (D-205).
+>
+> Rule of thumb for borderline cases: *would an honest answer to the questionnaire, or
+> the evidence, now be different?* Then it is a new examination. The changed version is
+> submitted as a new work and receives its own certificate; the existing certificate
+> stays valid for the version it names. This is not the recertification of § 11, which
+> moves an *unchanged* work to a newer version of this Standard. Using the seal on a
+> version that needs a new examination is use on a work other than the certified one
+> (Mark Usage License § 4 item 1).
+>
+> **Works certified before publication.** Where a work was certified before it was
+> published (a manuscript, a pre-release file), the holder compares the published version
+> with the certificate on the public page *Werk prüfen* (`/registry/werk-pruefen`,
+> D-070). A match shows it is the examined version. After any change there is no match;
+> the holder then checks the two lists above and, in doubt, asks PURE before using the
+> seal. The confirmation in § 9 that the work is "unchanged" means unchanged within the
+> first list.
 
 ---
 
