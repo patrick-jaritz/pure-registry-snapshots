@@ -28,7 +28,9 @@ import argparse
 import base64
 import hashlib
 import json
+import math
 import sys
+from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 
 SNAPSHOT_SCHEMA = "pure-registry-snapshot/1"
@@ -44,7 +46,9 @@ V2_SIGNED_FIELDS = ("schema_version", "seq", "event_type", "cert_id",
 # mass-revoked certificate as valid, which is the worst answer this script could
 # give, so they are understood here and not only by the registry.
 STATUS_FROM_EVENT = {"issue": "valid", "revoke": "revoked", "reinstate": "valid",
-                     "scope_revoke": "revoked", "scope_reinstate": "valid"}
+                     "scope_revoke": "revoked", "scope_reinstate": "valid",
+                     # D-176 Aussetzung (process certificates only)
+                     "suspend": "suspended", "resume": "valid"}
 
 
 def scope_covers(payload, cert):
@@ -296,6 +300,97 @@ def main() -> int:
             print("WARN  the ledger's issue event disagrees with the signature about "
                   "the work file fingerprint — the signature wins, and the "
                   "disagreement is itself a finding")
+        # D-176 — a campaign certificate covers a concept plus a closed list of
+        # items, all signed. Absent `subject` is a work certificate (old shape).
+        if p.get("subject") == "campaign" and isinstance(p.get("scope"), dict):
+            scope = p["scope"]
+            print(f"OK    campaign certificate: {scope.get('items_certified')} of "
+                  f"{scope.get('items_submitted')} submitted items certified (signed)")
+            for it in scope.get("items") or []:
+                print(f"      covered   {it.get('sha256')}  {it.get('type')}  "
+                      f"{it.get('title')}")
+            for it in scope.get("excluded") or []:
+                print(f"      EXCLUDED  {it.get('sha256')}  {it.get('type')}  "
+                      f"({it.get('reason')})")
+            digest = sha256_hex(canonical(scope))
+            ledger_digest = ((issue_ev or {}).get("payload") or {}).get("scope_sha256")
+            if ledger_digest is not None and ledger_digest != digest:
+                print("FAIL  the ledger's issue event records a different scope "
+                      "fingerprint than the signature carries")
+                return 1
+            print(f"OK    scope fingerprint {digest}"
+                  + (" matches the ledger" if ledger_digest else ""))
+            sample = scope.get("sample")
+            if isinstance(sample, dict):
+                shas = [it.get("sha256") for it in scope.get("items") or []] + \
+                       [it.get("sha256") for it in scope.get("excluded") or []]
+                n = len(shas)
+                k = n if n <= 10 else min(n, max(10, math.ceil(math.sqrt(n))))
+                seed = sample.get("seed") or ""
+                ranked = sorted(shas, key=lambda h: sha256_hex((seed + h).encode("ascii")))
+                ok_draw = set(ranked[:k]) == set(sample.get("drawn") or []) \
+                    and k == sample.get("size")
+                print(f"{'OK  ' if ok_draw else 'FAIL'}  sample: {sample.get('size')} of "
+                      f"{n} items drawn from seed {seed} — recomputed")
+                if not ok_draw:
+                    return 1
+            # Amendments ("Nachträge"): each its own signed JWS over the items it
+            # added, each matched to a `campaign_amend` event by its hash.
+            amend_events = {(ev.get("payload") or {}).get("amendment_no"): ev.get("payload") or {}
+                            for ev in events if ev.get("event_type") == "campaign_amend"
+                            and ev.get("cert_id") == args.cert}
+            amend_jws = row.get("campaign_amendments") or []
+            for jws in amend_jws:
+                va = verify_jws(jws, keys)
+                ap = va.get("payload") or {}
+                no = ap.get("amendment_no")
+                ok = va.get("ok") and ap.get("cert_id") == args.cert \
+                    and ap.get("subject") == "campaign_amendment" \
+                    and (amend_events.get(no) or {}).get("jws_sha256") == sha256_hex(jws.encode("utf-8"))
+                a_scope = ap.get("scope") if isinstance(ap.get("scope"), dict) else {}
+                print(f"{'OK  ' if ok else 'FAIL'}  amendment {no}: "
+                      f"{a_scope.get('items_certified')} more items certified "
+                      f"({ap.get('issued_at')}), signature and ledger checked")
+                if not ok:
+                    return 1
+                for it in a_scope.get("items") or []:
+                    print(f"      covered   {it.get('sha256')}  {it.get('type')}  {it.get('title')}")
+            if len(amend_events) != len(amend_jws):
+                print(f"FAIL  the ledger records {len(amend_events)} amendment(s), the "
+                      f"snapshot row carries {len(amend_jws)}")
+                return 1
+            print("      compare with: sha256sum <the advertising item you were shown>")
+        # D-176 / D-202 — a process certificate ("Ablauf-Zertifikat") covers a way of
+        # working for twelve months, never a single work. Expiry is derived from the
+        # SIGNED valid_to; no event has to exist for a certificate to expire.
+        if p.get("subject") == "process" and isinstance(p.get("scope"), dict):
+            scope = p["scope"]
+            label = {"guest_care": "guest care", "content": "content production"}
+            print(f"OK    process certificate: {label.get(scope.get('programme'), scope.get('programme'))}, "
+                  f"valid {scope.get('valid_from')} to {scope.get('valid_to')} (signed)")
+            if scope.get("modules"):
+                print(f"      modules   {', '.join(scope['modules'])}")
+            if scope.get("work_types"):
+                print(f"      forms     {', '.join(scope['work_types'])}")
+            for cp in scope.get("contact_points") or []:
+                print(f"      contact   {cp.get('module') or '-'}  {cp.get('label')}")
+            print("      covers no single work: the sign PURE · geprüfter Arbeitsablauf "
+                  "is never evidence that a particular text or picture was examined")
+            digest = sha256_hex(canonical(scope))
+            ip = (issue_ev or {}).get("payload") or {}
+            if ip.get("scope_sha256") is not None and ip.get("scope_sha256") != digest:
+                print("FAIL  the ledger's issue event records a different scope "
+                      "fingerprint than the signature carries")
+                return 1
+            if ip.get("valid_to") is not None and ip.get("valid_to") != scope.get("valid_to"):
+                print("FAIL  the ledger's issue event records a different end of validity")
+                return 1
+            print(f"OK    scope fingerprint {digest}"
+                  + (" matches the ledger" if ip.get("scope_sha256") else ""))
+            today = datetime.now(timezone.utc).date().isoformat()
+            if status == "valid" and (scope.get("valid_to") or "") < today:
+                print(f"WARN  EXPIRED: valid_to {scope.get('valid_to')} is before today "
+                      f"({today}); the certificate no longer applies")
     else:
         print("WARN  no JWS stored for this certificate — only the ledger attests it")
 
