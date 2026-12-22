@@ -229,9 +229,9 @@ Begründung.
 | Zwei unterschiedliche Auditor:innen je Ausstellung | **technisch erzwungen** | — |
 | Fallbezogene Interessenkonflikterklärung | **technisch erzwungen** | ohne Erklärung nimmt das System keine Prüfung an; Abgabe eines Falls wegen Befangenheit im Prüfbereich |
 | Einarbeitung: Lesebestätigung der Dokumente | **technisch erzwungen** | die Bibliothek der Rollen verlangt eine Bestätigung je Textfassung; ein geänderter Text gilt wieder als ungelesen |
-| Kalibrierungsfälle | ⚠ **offen** | Verfahren definiert, erster Durchgang steht aus — er sollte **vor** der ersten echten Ausstellung stattfinden. Wiederholung fristüberwacht (`reviewer_calibration`, fällig 2027-08-26) |
+| Kalibrierungsfälle | ⚠ **offen** | Werkzeug vergleicht seit 21.12.2026 Entscheidung, Prüffragen P1–P4 und Farbe je KI-Teil, mit Musterlösung und Ergebnis je Person (D-243, D-245); erster Durchgang steht aus — er sollte **vor** der ersten echten Ausstellung stattfinden. Wiederholung fristüberwacht (`reviewer_calibration`, fällig 2027-08-26) |
 | Stichprobenkontrolle abgeschlossener Fälle | ⚠ **offen** | fristüberwacht (`review_sampling`, quartalsweise, erstmals fällig 2026-11-26) |
-| Personalverzeichnis mit Benennungen und Nachweisen | ⚠ **offen** | derzeit existieren die Rollen in der Datenbank, aber keine Benennungsakte |
+| Personalverzeichnis mit Benennungen und Nachweisen | ⚠ **teilweise** (D-245, 2026-12-21) | Admin → Bibliothek → Benennungen: schriftliche Benennung mit Rolle, Werkarten, Vertrags- und Vertraulichkeitsdatum und bestandener Kalibrierung; abgelehnt, solange Einarbeitung oder Kalibrierung fehlt; Aussetzen und Beenden mit Grund; nur anhängend (`staff_appointments`, bleibt bei einem Reset). Der Prüfbetrieb liest die Benennung noch nicht (ein Konto ohne Benennung kann weiterhin prüfen) |
 | Vertraulichkeitsverpflichtung | ⚠ **Entwurf** | als § 6 der Kooperationsvereinbarung für Auditor:innen entworfen; anwaltliche Prüfung und Unterzeichnung stehen aus |
 | Festes, ergebnisunabhängiges Honorar | ⚠ **beschlossen** | Anlage 1 der Kooperationsvereinbarung (Entwurf); Abrechnung noch nicht im System |
 | Erfassung der angewandten Standardversion je Prüfung | **umgesetzt** | jede Prüfung speichert Version und Prüfsumme des Standards, der beim Eintritt in die Prüfung festgelegt wurde |
@@ -245,3 +245,4 @@ Begründung.
 | 0.1 | 2026-08-26 | Erstfassung |
 | 0.1 (Probebetrieb) | 2026-12-09 | Abschnitte 2, 3, 5, 7.2 und 11 an den Stand angeglichen: Detektoren und Wasserzeichen keine Entscheidungsgrundlage; Kalibrierung nach Entscheidung und Einstufung der KI-Teile; festes Honorar kein wirtschaftliches Interesse; Umsetzungsstand nach dem Code |
 | 0.1 (Probebetrieb) | 2026-12-09 | Kopf: Bezug auf ISO/IEC 17065 als „orientiert sich an ausgewählten Grundsätzen“, nicht akkreditiert (Formulierung der Anwältin) |
+| 0.1 (Probebetrieb) | 2026-12-21 | Abschnitt 11: Kalibrier-Werkzeug nach D-245 |
