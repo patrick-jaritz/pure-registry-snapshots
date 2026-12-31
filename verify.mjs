@@ -10,7 +10,11 @@
 // mirrors a rule there; the cross-check test in backend/tests/unit/
 // test_static_verify.py runs both against one snapshot.
 
-export const SNAPSHOT_SCHEMA = "pure-registry-snapshot/1";
+// Schema 2 signs "<schema>\n<payload_sha256>" instead of the whole payload (the
+// key service signs at most 4096 bytes). Schema 1 files stay verifiable.
+export const SNAPSHOT_SCHEMA = "pure-registry-snapshot/2";
+export const SNAPSHOT_SCHEMA_V1 = "pure-registry-snapshot/1";
+export const ACCEPTED_SNAPSHOT_SCHEMAS = [SNAPSHOT_SCHEMA_V1, SNAPSHOT_SCHEMA];
 export const GENESIS_HASH = "0".repeat(64);
 export const V2_SIGNED_FIELDS = ["schema_version", "seq", "event_type", "cert_id",
   "created_at", "key_id", "payload"];
@@ -195,7 +199,7 @@ export async function verifySnapshot(blob, pubkeyB64) {
   const add = (level, code, text) => { checks.push({ level, code, text }); };
   const fail = (code, text) => { add("fail", code, text); return { ok: false, checks }; };
 
-  if (blob.schema !== SNAPSHOT_SCHEMA) return fail("schema", `unknown schema ${blob.schema}`);
+  if (!ACCEPTED_SNAPSHOT_SCHEMAS.includes(blob.schema)) return fail("schema", `unknown schema ${blob.schema}`);
   if (!pubkeyB64) return fail("no_key", "no public key obtained independently of the file");
   if (blob.signature_pubkey_b64 && blob.signature_pubkey_b64 !== pubkeyB64) {
     return fail("key_mismatch", "the file advertises a different key than the published one");
@@ -207,7 +211,8 @@ export async function verifySnapshot(blob, pubkeyB64) {
 
   let sig;
   try { sig = b64decode(blob.signature || ""); } catch { sig = new Uint8Array(); }
-  if (!(await ed25519Verify(pubkeyB64, sig, body))) return fail("signature", "snapshot signature");
+  const message = blob.schema === SNAPSHOT_SCHEMA_V1 ? body : `${blob.schema}\n${blob.payload_sha256}`;
+  if (!(await ed25519Verify(pubkeyB64, sig, message))) return fail("signature", "snapshot signature");
   add("ok", "signature", `snapshot signature (key_id ${blob.signature_key_id})`);
 
   const ledger = payload.ledger || {};
