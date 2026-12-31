@@ -33,7 +33,11 @@ import sys
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 
-SNAPSHOT_SCHEMA = "pure-registry-snapshot/1"
+# Schema 2 signs "<schema>\n<payload_sha256>" instead of the whole payload (the
+# key service signs at most 4096 bytes). Schema 1 files stay verifiable.
+SNAPSHOT_SCHEMA = "pure-registry-snapshot/2"
+SNAPSHOT_SCHEMA_V1 = "pure-registry-snapshot/1"
+ACCEPTED_SNAPSHOT_SCHEMAS = (SNAPSHOT_SCHEMA_V1, SNAPSHOT_SCHEMA)
 GENESIS_HASH = "0" * 64
 
 # Must match backend/server.py `_V2_SIGNED_FIELDS`. Written out rather than
@@ -132,8 +136,9 @@ def main() -> int:
     with open(args.snapshot, "r", encoding="utf-8") as fh:
         blob = json.load(fh)
 
-    if blob.get("schema") != SNAPSHOT_SCHEMA:
-        print(f"FAIL  unknown schema {blob.get('schema')!r}")
+    schema = blob.get("schema")
+    if schema not in ACCEPTED_SNAPSHOT_SCHEMAS:
+        print(f"FAIL  unknown schema {schema!r}")
         return 2
 
     pubkey = args.pubkey
@@ -164,7 +169,9 @@ def main() -> int:
     if not ok_hash:
         return 2
 
-    ok_sig = ed25519_verify(pubkey, blob.get("signature", ""), body)
+    message = body if schema == SNAPSHOT_SCHEMA_V1 else \
+        f"{schema}\n{blob['payload_sha256']}".encode("ascii")
+    ok_sig = ed25519_verify(pubkey, blob.get("signature", ""), message)
     print(f"{'OK  ' if ok_sig else 'FAIL'}  snapshot signature "
           f"(key_id {blob.get('signature_key_id')})")
     if not ok_sig:
