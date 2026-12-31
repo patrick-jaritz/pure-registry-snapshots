@@ -34,8 +34,16 @@ algorithm:  Ed25519
 public key: gyjrZudUezo/+G0rpfZvKyY1eazV3I8yU15IU//Tlwo=
 ```
 
-The key is published here, in the registry's Impressum, in DNS, and at
-`https://verify.pure-certification.com/api/.well-known/pure-pubkey` while the registry exists.
+The key is published here and in the registry's key directory at
+`https://api.pure-certification.com/.well-known/pure-keys` while the registry exists.
+
+### Every key, including retired ones
+
+Each snapshot names the key that signed it in `signature_key_id`. Use the public key with that `key_id` from this table, never the one printed inside the file. A retired key is never removed from this list.
+
+| key_id | status | valid from | valid until | public key |
+|---|---|---|---|---|
+| `pure-key-v1` | active | 2026-06-19T00:00:00Z | – | `gyjrZudUezo/+G0rpfZvKyY1eazV3I8yU15IU//Tlwo=` |
 
 **The verifier refuses the key carried inside a snapshot file, and you should
 too.** Verifying a file against a key taken from that same file proves only that
@@ -49,6 +57,19 @@ the governance documents, each with a `.sha256` sidecar. A certificate records t
 version it was issued under; the checksum bound into its attestation matches the
 text here. Without these, "verifiable" would mean checking a signature over claims
 you can no longer read.
+
+## Trial phase
+
+The snapshots published so far are from PURE's **trial phase**, which ran on the
+production registry from September 2026. Before the first certificate is issued
+for real, the trial's certificates are withdrawn and the ledger restarts at
+sequence 1. From then on, a certificate ID from the trial answers as a withdrawn
+trial certificate on the verify page, and this section names the date of the
+restart and the last file that belongs to the trial chain.
+
+The trial files stay here unchanged. They are signed, dated witnesses of what the
+registry held on that day, and rewriting them would defeat the purpose of this
+repository.
 
 ## Completeness — how to tell if something is missing
 
