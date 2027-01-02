@@ -16,7 +16,7 @@ with the registry's Ed25519 key. Given one snapshot and the public key below,
 ```bash
 pip install cryptography
 python3 verify-snapshot.py snapshots/pure-registry-snapshot-YYYY-MM.json \
-    --pubkey "gyjrZudUezo/+G0rpfZvKyY1eazV3I8yU15IU//Tlwo=" \
+    --pubkey "XoijtNntB92TxwafXtx3q+0smWz+t5YGQIrGDg90l5c=" \
     --cert PS-XXXXXXXX
 ```
 
@@ -29,9 +29,9 @@ library and nothing else, contacts no network, and imports nothing from PURE.
 
 ```
 issuer:     PURE Siegel
-key_id:     pure-key-v1
+key_id:     pure-key-v2
 algorithm:  Ed25519
-public key: gyjrZudUezo/+G0rpfZvKyY1eazV3I8yU15IU//Tlwo=
+public key: XoijtNntB92TxwafXtx3q+0smWz+t5YGQIrGDg90l5c=
 ```
 
 The key is published here and in the registry's key directory at
@@ -43,7 +43,8 @@ Each snapshot names the key that signed it in `signature_key_id`. Use the public
 
 | key_id | status | valid from | valid until | public key |
 |---|---|---|---|---|
-| `pure-key-v1` | active | 2026-06-19T00:00:00Z | – | `gyjrZudUezo/+G0rpfZvKyY1eazV3I8yU15IU//Tlwo=` |
+| `pure-key-v1` | retired | 2026-06-19T00:00:00Z | 2027-01-01T21:30:00Z | `gyjrZudUezo/+G0rpfZvKyY1eazV3I8yU15IU//Tlwo=` |
+| `pure-key-v2` | active | 2027-01-01T21:30:00Z | – | `XoijtNntB92TxwafXtx3q+0smWz+t5YGQIrGDg90l5c=` |
 
 **The verifier refuses the key carried inside a snapshot file, and you should
 too.** Verifying a file against a key taken from that same file proves only that
@@ -58,18 +59,21 @@ version it was issued under; the checksum bound into its attestation matches the
 text here. Without these, "verifiable" would mean checking a signature over claims
 you can no longer read.
 
-## Trial phase
+## Trial phase and restart
 
-The snapshots published so far are from PURE's **trial phase**, which ran on the
-production registry from September 2026. Before the first certificate is issued
-for real, the trial's certificates are withdrawn and the ledger restarts at
-sequence 1. From then on, a certificate ID from the trial answers as a withdrawn
-trial certificate on the verify page, and this section names the date of the
-restart and the last file that belongs to the trial chain.
+PURE ran a **trial phase** on the production registry from September 2026. On
+2027-01-01 the trial's certificates were withdrawn and the ledger restarted at
+sequence 1 (reset run `3eb49fdd7d4a174ea586d056b5153e84`, performed once, after an encrypted
+off-site backup). A certificate ID from the trial now answers as a withdrawn trial
+certificate on the verify page.
 
-The trial files stay here unchanged. They are signed, dated witnesses of what the
-registry held on that day, and rewriting them would defeat the purpose of this
-repository.
+- Files named up to and including `2027-01` belong to the **trial chain**. They
+  stay here unchanged: they are signed, dated witnesses of what the registry held
+  on that day.
+- Files named after `2027-01` belong to the **new chain**, which starts at
+  sequence 1.
+- Rule 3 below holds within each chain. Across the restart it does not, by design:
+  the new chain does not contain the trial chain's head.
 
 ## Completeness — how to tell if something is missing
 
